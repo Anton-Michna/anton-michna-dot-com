@@ -1,5 +1,0 @@
-[start]
-cmd = "cd api && npm install && npm run build && node dist/main.js"
-
-[phases.setup]
-nixPkgs = ["nodejs_24", "npm"]

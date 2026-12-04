@@ -26,6 +26,6 @@ export const projects: Project[] = [
     description:
       "Search athletes and teams, compare fastest averages, and dig into race results.",
     tech: ["React", "TypeScript", "NestJS", "PostgreSQL"],
-    href: "/tfrrs",
+    href: "https://tfrrs.anton-michna.com",
   },
 ];

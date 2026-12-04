@@ -1,1 +1,3 @@
-/tfrrs/*  /tfrrs/index.html  200
+# Old /tfrrs links now live on their own subdomain
+/tfrrs     https://tfrrs.anton-michna.com/        301
+/tfrrs/*   https://tfrrs.anton-michna.com/:splat  301
