@@ -48,8 +48,8 @@ export function Hero() {
               frontClassName="card-front card-front-brick"
               front={
                 <>
-                  <div className="portrait" aria-hidden="true">
-                    AM
+                  <div className="portrait">
+                    <img src="/cards/headshot.jpg" alt="Anton Michna" />
                   </div>
                   <div className="card-name" style={{ fontSize: 36 }}>
                     ANTON MICHNA
