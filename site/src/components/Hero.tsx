@@ -1,66 +1,101 @@
-import { motion } from "framer-motion";
-import { ChevronDownIcon } from "./icons";
+import { useState } from "react";
+import { about, skills } from "../data";
+import { FlipCard } from "./FlipCard";
 
 export function Hero() {
+  const [flipped, setFlipped] = useState(false);
+
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.2 }}
-        className="hud-frame"
-      >
-        <p className="hud-tag justify-center">
-          <span className="text-cyan">▸</span> Software Engineer
-          <span className="hud-cursor text-cyan">_</span>
-        </p>
-        <h1 className="hud-text mt-5 text-6xl leading-none uppercase md:text-8xl">
-          Anton Michna
+    <section id="top" className="wrap hero">
+      <div className="hero-text">
+        <p className="eyebrow">GRADED · AUTHENTICATED · ONE OF ONE</p>
+        <h1 className="hero-name">
+          ANTON
+          <br />
+          MICHNA
         </h1>
-      </motion.div>
+        <p className="hero-role">SOFTWARE ENGINEER</p>
+        <p className="lede">
+          Three years of experience building full-stack web applications. Flip the card for
+          the full report.
+        </p>
+      </div>
 
-      <motion.p
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.45 }}
-        className="mt-10 max-w-xl text-ink/60"
-      >
-        Three years of experience building full-stack web applications
-      </motion.p>
+      <div className="hero-card">
+        <div className="slab">
+          <div className="scuff" />
+          <div className="slab-label">
+            <div>
+              <p className="f-label" style={{ fontSize: 11, fontWeight: 700 }}>
+                2026 ROOKIE · A. MICHNA
+              </p>
+              <p style={{ fontSize: 18 }}>SOFTWARE ENGINEER #001</p>
+            </div>
+            <div className="grade">
+              <p className="f-label" style={{ fontSize: 10 }}>
+                MINT
+              </p>
+              <p className="f-display" style={{ fontSize: 34, lineHeight: 0.9 }}>
+                9.5
+              </p>
+            </div>
+          </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.55 }}
-        className="mt-10 flex flex-wrap items-center justify-center gap-4"
-      >
-        <motion.a
-          href="#projects"
-          whileHover={{ y: -2 }}
-          whileTap={{ y: 0 }}
-          className="hud-btn hud-btn-primary"
+          <div style={{ marginTop: 12, height: 400 }}>
+            <FlipCard
+              flipped={flipped}
+              className="h-full"
+              frontClassName="card-front card-front-brick"
+              front={
+                <>
+                  <div className="portrait" aria-hidden="true">
+                    AM
+                  </div>
+                  <div className="card-name" style={{ fontSize: 36 }}>
+                    ANTON MICHNA
+                  </div>
+                </>
+              }
+              back={
+                <>
+                  <p
+                    className="f-display"
+                    style={{ margin: 0, fontSize: 26, lineHeight: 1, color: "var(--slate)" }}
+                  >
+                    BUILDING THINGS THAT WORK
+                  </p>
+                  <p style={{ margin: 0, fontSize: 18, lineHeight: 1.05 }}>{about}</p>
+                  <ul
+                    aria-label="Skills"
+                    style={{
+                      marginTop: "auto",
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: 4,
+                      padding: 0,
+                      listStyle: "none",
+                    }}
+                  >
+                    {skills.map((s) => (
+                      <li key={s} className="chip">
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              }
+            />
+          </div>
+        </div>
+        <button
+          type="button"
+          className="btn btn-gold"
+          aria-pressed={flipped}
+          onClick={() => setFlipped((f) => !f)}
         >
-          View Projects
-        </motion.a>
-        <motion.a
-          href="#contact"
-          whileHover={{ y: -2 }}
-          whileTap={{ y: 0 }}
-          className="hud-btn"
-        >
-          Get in Touch
-        </motion.a>
-      </motion.div>
-
-      <motion.a
-        href="#about"
-        aria-label="Scroll to About section"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-10 text-ink/40 transition-colors hover:text-cyan"
-      >
-        <ChevronDownIcon className="h-6 w-6" />
-      </motion.a>
+          Flip card
+        </button>
+      </div>
     </section>
   );
 }
