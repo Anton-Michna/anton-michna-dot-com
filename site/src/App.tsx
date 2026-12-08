@@ -1,23 +1,17 @@
 import { Background } from "./components/Background";
-import { ScrollProgress } from "./components/ScrollProgress";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
-import { About } from "./components/About";
-import { Skills } from "./components/Skills";
-import { Projects } from "./components/Projects";
+import { Binder } from "./components/Binder";
 import { Contact } from "./components/Contact";
 
 function App() {
   return (
-    <div className="relative min-h-screen font-body text-ink">
+    <div className="page">
       <Background />
-      <ScrollProgress />
       <Nav />
       <main>
         <Hero />
-        <About />
-        <Skills />
-        <Projects />
+        <Binder />
         <Contact />
       </main>
     </div>
