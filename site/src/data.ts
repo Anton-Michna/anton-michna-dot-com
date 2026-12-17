@@ -32,6 +32,19 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "4score",
+    kicker: "Daily game · guess the score",
+    description:
+      "A daily sports guessing game. Each round names a championship and a year; guess the final score and name who played.",
+    tech: ["Next.js", "TS", "Postgres", "Vercel"],
+    href: "https://4score.io",
+    image: "/cards/4score.jpg",
+    stats: [
+      ["Rounds a day", "4"],
+      ["Launched", "12/2026"],
+    ],
+  },
+  {
     name: "TFRRS Stats Tool",
     kicker: "Full-stack · XC & track data",
     description:
@@ -48,4 +61,4 @@ export const projects: Project[] = [
 ];
 
 /** Empty sleeves shown after the real cards, so the binder page looks full. */
-export const emptySleeves = 2;
+export const emptySleeves = 1;
