@@ -33,9 +33,9 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "4score",
-    kicker: "Daily game · guess the score",
+    kicker: "Daily game · sports trivia",
     description:
-      "A daily sports guessing game. Each round names a championship and a year; guess the final score and name who played.",
+      "A daily sports trivia game. You get four championships and the year; give the final score and name who won.",
     tech: ["Next.js", "TS", "Postgres", "Vercel"],
     href: "https://4score.io",
     image: "/cards/4score.jpg",
